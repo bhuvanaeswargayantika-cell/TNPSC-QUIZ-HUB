@@ -3,455 +3,307 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Users' Feedback - TNPSC QUIZ HUB</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
-}
-
-.container {
-    max-width: 750px;
-    margin: 20px auto;
-}
-
-.panel {
-    background: white;
-    padding: 25px;
-    border-radius: 16px;
-    box-shadow: 0 4px 18px rgba(0,0,0,.08);
-    margin-bottom: 22px;
-}
-
-h1, h2 { text-align: center; color: #3730a3; }
-.subtitle { text-align: center; color: #64748b; }
-
-label {
-    display: block;
-    font-weight: bold;
-    margin: 15px 0 7px;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-    background: white;
-}
-
-textarea { min-height: 90px; resize: vertical; }
-
-.check-options label {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-weight: normal;
-    margin: 10px 0;
-}
-
-.check-options input {
-    width: auto;
-}
-
-button {
-    border: 0;
-    border-radius: 9px;
-    padding: 13px 20px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.submit-btn {
-    width: 100%;
-    margin-top: 20px;
-    color: white;
-    background: #4f46e5;
-}
-
-.submit-btn:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.feedback-card {
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 15px;
-    margin: 14px 0;
-    background: #fafafa;
-}
-
-.feedback-card h3 {
-    margin: 0 0 7px;
-    color: #3730a3;
-}
-
-.feedback-card p {
-    margin: 7px 0;
-    overflow-wrap: anywhere;
-}
-
-.small-detail {
-    color: #64748b;
-    font-size: 13px;
-}
-
-#loadMore {
-    display: none;
-    width: 100%;
-    background: #e0e7ff;
-    color: #3730a3;
-    margin-top: 12px;
-}
-
-#status {
-    text-align: center;
-    margin-top: 12px;
-    font-weight: bold;
-}
-
-.hidden { display: none; }
-
-@media(max-width: 600px) {
-    body { padding: 10px; }
-    .panel { padding: 17px; }
-}
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#f1f5f9;font-family:Arial,sans-serif;color:#1e293b}
+.container{max-width:750px;margin:20px auto}
+.panel{background:white;padding:24px;border-radius:16px;margin-bottom:22px;box-shadow:0 4px 15px #0001}
+h1,h2{text-align:center;color:#3730a3}
+.subtitle{text-align:center;color:#64748b}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+.check-options label{display:flex;align-items:center;gap:9px;font-weight:normal}
+.check-options input{width:auto}
+button{padding:13px 20px;border:0;border-radius:9px;font-weight:bold;font-size:16px;cursor:pointer}
+.submit-btn{width:100%;margin-top:20px;background:#4f46e5;color:white}
+button:disabled{opacity:.6}
+.feedback-card{background:#fafafa;border:1px solid #e2e8f0;border-radius:12px;padding:15px;margin:14px 0;overflow-wrap:anywhere}
+.feedback-card h3{color:#3730a3;margin:0 0 7px}
+.small{font-size:13px;color:#64748b}
+#loadMore{display:none;width:100%;background:#e0e7ff;color:#3730a3}
+#status,#listStatus{text-align:center;margin-top:12px}
+.hidden{display:none}
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <section class="panel">
-    <h1>💬 USERS' FEEDBACK</h1>
-    <p class="subtitle">
-        Share Your Experience With TNPSC QUIZ HUB
-    </p>
+<h1>💬 USERS' FEEDBACK</h1>
+<p class="subtitle">Share Your Experience With TNPSC QUIZ HUB</p>
 
-    <form id="feedbackForm">
+<form id="feedbackForm">
 
-        <label for="userType">Which category do you belong to? *</label>
-        <select id="userType" required>
-            <option value="">-- Select Your Category --</option>
-            <option value="College Student">College Student</option>
-            <option value="Coaching Student">Coaching Student</option>
-            <option value="TNPSC Aspirant">TNPSC Aspirant</option>
-            <option value="General User / Others">General User / Others</option>
-        </select>
+<label for="userType">Which category do you belong to? *</label>
+<select id="userType" required>
+<option value="">-- Select Category --</option>
+<option>College Student</option>
+<option>Coaching Student</option>
+<option>TNPSC Aspirant</option>
+<option>General User / Others</option>
+</select>
 
-        <label for="studentName">Your Name *</label>
-        <input id="studentName" type="text" maxlength="80"
-               placeholder="Enter your name" required>
+<label for="studentName">Your Name *</label>
+<input id="studentName" maxlength="80" required placeholder="Enter your name">
 
-        <div id="collegeFields" class="hidden">
+<div id="collegeFields" class="hidden">
+<label for="collegeName">College Name *</label>
+<input id="collegeName" maxlength="150" placeholder="Enter college name">
 
-            <label for="collegeName">College Name *</label>
-            <input id="collegeName" type="text" maxlength="150"
-                   placeholder="Enter your college name">
+<label for="department">Department *</label>
+<input id="department" maxlength="100" placeholder="Enter department">
 
-            <label for="department">Department *</label>
-            <input id="department" type="text" maxlength="100"
-                   placeholder="Example: B.Com CA">
+<label for="course">Course *</label>
+<input id="course" maxlength="100" placeholder="Example: B.Com CA">
 
-            <label for="course">Course *</label>
-            <input id="course" type="text" maxlength="100"
-                   placeholder="Example: B.Com, B.Com CA">
+<label for="classYear">Year of Study *</label>
+<select id="classYear">
+<option value="">-- Select Year --</option>
+<option>I Year</option>
+<option>II Year</option>
+<option>III Year</option>
+<option>Other</option>
+</select>
 
-            <label for="classYear">Year of Study *</label>
-            <select id="classYear">
-                <option value="">-- Select Year --</option>
-                <option value="I Year">I Year</option>
-                <option value="II Year">II Year</option>
-                <option value="III Year">III Year</option>
-                <option value="Other">Other</option>
-            </select>
+<label for="district">District</label>
+<input id="district" maxlength="100" placeholder="Enter district">
+</div>
 
-            <label for="district">District</label>
-            <input id="district" type="text" maxlength="100"
-                   placeholder="Enter your district">
-        </div>
+<div id="otherFields" class="hidden">
+<label for="otherCategory">Please specify your category</label>
+<input id="otherCategory" maxlength="100" placeholder="Example: Working Professional">
+</div>
 
-        <div id="otherFields" class="hidden">
-            <label for="otherCategory">Please specify your category</label>
-            <input id="otherCategory" type="text" maxlength="100"
-                   placeholder="Example: Working Professional">
-        </div>
+<label>Which features have you used?</label>
+<div class="check-options">
+<label><input type="checkbox" name="features" value="Study Materials"> Study Materials</label>
+<label><input type="checkbox" name="features" value="Mock Tests"> Mock Tests</label>
+<label><input type="checkbox" name="features" value="Practice Questions"> Practice Questions</label>
+<label><input type="checkbox" name="features" value="Tamil Resources"> Tamil Resources</label>
+<label><input type="checkbox" name="features" value="Other Pages"> Other Pages</label>
+</div>
 
-        <label>Which features have you used?</label>
-        <div class="check-options">
-            <label><input type="checkbox" name="features" value="Study Materials"> Study Materials</label>
-            <label><input type="checkbox" name="features" value="Mock Tests"> Mock Tests</label>
-            <label><input type="checkbox" name="features" value="Practice Questions"> Practice Questions</label>
-            <label><input type="checkbox" name="features" value="Tamil Resources"> Tamil Resources</label>
-            <label><input type="checkbox" name="features" value="Other Pages"> Other Pages</label>
-        </div>
+<label for="likes">What do you like most?</label>
+<textarea id="likes" maxlength="1000" placeholder="Share what you like"></textarea>
 
-        <label for="likes">What do you like most about this website?</label>
-        <textarea id="likes" maxlength="1000"
-                  placeholder="Share what you like..."></textarea>
+<label for="usage">How often do you use this website?</label>
+<select id="usage">
+<option value="">-- Select --</option>
+<option>Daily</option>
+<option>Weekly</option>
+<option>Occasionally</option>
+<option>First Time</option>
+</select>
 
-        <label for="usage">How often do you use this website?</label>
-        <select id="usage">
-            <option value="">-- Select --</option>
-            <option value="Daily">Daily</option>
-            <option value="Weekly">Weekly</option>
-            <option value="Occasionally">Occasionally</option>
-            <option value="First Time">First Time</option>
-        </select>
+<label for="changes">Would you like any improvements?</label>
+<select id="changes">
+<option value="">-- Select --</option>
+<option>Yes</option>
+<option>No</option>
+<option>Not Sure</option>
+</select>
 
-        <label for="changes">Would you like any changes or improvements?</label>
-        <select id="changes">
-            <option value="">-- Select --</option>
-            <option value="Yes">Yes</option>
-            <option value="No">No</option>
-            <option value="Not Sure">Not Sure</option>
-        </select>
+<label for="feedback">Your Feedback *</label>
+<textarea id="feedback" maxlength="1000" required placeholder="Write your feedback"></textarea>
 
-        <label for="feedback">Your Feedback *</label>
-        <textarea id="feedback" maxlength="1000"
-                  placeholder="Write your feedback here..." required></textarea>
+<label for="suggestions">Your Suggestions</label>
+<textarea id="suggestions" maxlength="1000" placeholder="Your suggestions"></textarea>
 
-        <label for="suggestions">Your Suggestions</label>
-        <textarea id="suggestions" maxlength="1000"
-                  placeholder="Tell us how we can improve..."></textarea>
-
-        <button type="submit" class="submit-btn" id="submitBtn">
-            Submit Feedback
-        </button>
-
-        <p id="status" role="status" aria-live="polite"></p>
-    </form>
+<button type="submit" class="submit-btn" id="submitBtn">Submit Feedback</button>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
 </section>
 
 <section class="panel">
-    <h2>Students' & Users' Feedback</h2>
-    <div id="feedbackList">Loading feedback...</div>
-    <button id="loadMore" type="button">Load More</button>
-    <p id="listStatus" class="small-detail" style="text-align:center;"></p>
+<h2>Students' & Users' Feedback</h2>
+<div id="feedbackList">Loading feedback...</div>
+<button id="loadMore" type="button">Load More</button>
+<p id="listStatus" class="small"></p>
 </section>
-
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
-const firebaseConfig = {
-    apiKey: "AIzaSyBzqQ8kAn2JCRQOwf9USuKlJkBasnoG0fM",
-    authDomain: "tnpsc-quiz-hub.firebaseapp.com",
-    projectId: "tnpsc-quiz-hub",
-    storageBucket: "tnpsc-quiz-hub.firebasestorage.app",
-    messagingSenderId: "20219954178",
-    appId: "1:20219954178:web:1696f17c3836039175131b",
-    measurementId: "G-9C2PWSV7P7"
+const firebaseConfig={
+apiKey:"AIzaSyBzqQ8kAn2JCRQOwf9USuKlJkBasnoG0fM",
+authDomain:"tnpsc-quiz-hub.firebaseapp.com",
+projectId:"tnpsc-quiz-hub",
+storageBucket:"tnpsc-quiz-hub.firebasestorage.app",
+messagingSenderId:"20219954178",
+appId:"1:20219954178:web:1696f17c3836039175131b",
+measurementId:"G-9C2PWSV7P7"
 };
 
 firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
+const db=firebase.firestore();
 
-const form = document.getElementById("feedbackForm");
-const userType = document.getElementById("userType");
-const collegeFields = document.getElementById("collegeFields");
-const otherFields = document.getElementById("otherFields");
-const submitBtn = document.getElementById("submitBtn");
-const statusBox = document.getElementById("status");
-const feedbackList = document.getElementById("feedbackList");
-const loadMoreBtn = document.getElementById("loadMore");
-const listStatus = document.getElementById("listStatus");
+const $=id=>document.getElementById(id);
+const form=$("feedbackForm");
+const userType=$("userType");
+let lastDocument=null;
+let loadingList=false;
+let submitting=false;
+let hasMore=true;
 
-let lastDocument = null;
-let isLoading = false;
-let hasMore = true;
+function updateFields(){
+const college=userType.value==="College Student";
+$("collegeFields").classList.toggle("hidden",!college);
+$("otherFields").classList.toggle("hidden",!college);
 
-function updateCategoryFields() {
-    const isCollege = userType.value === "College Student";
+["collegeName","department","course","classYear"].forEach(id=>{
+$(id).required=college;
+});
+}
+userType.addEventListener("change",updateFields);
 
-    collegeFields.classList.toggle("hidden", !isCollege);
-    otherFields.classList.toggle("hidden", isCollege);
-
-    ["collegeName", "department", "course", "classYear"].forEach(id => {
-        document.getElementById(id).required = isCollege;
-    });
+function checkedFeatures(){
+return Array.from(document.querySelectorAll('input[name="features"]:checked'))
+.map(x=>x.value);
 }
 
-userType.addEventListener("change", updateCategoryFields);
+form.addEventListener("submit",async e=>{
+e.preventDefault();
+if(submitting)return;
 
-function getCheckedValues(name) {
-    return Array.from(
-        document.querySelectorAll('input[name="' + name + '"]:checked')
-    ).map(item => item.value);
+const type=userType.value;
+const college=type==="College Student";
+
+if(!type){
+$("status").textContent="Please select your category.";
+return;
 }
 
-form.addEventListener("submit", async function(event) {
-    event.preventDefault();
+if(college && !["collegeName","department","course","classYear"].every(id=>$(id).value.trim())){
+$("status").textContent="Please complete your college details.";
+return;
+}
 
-    if (isLoading) return;
+const data={
+userType:type,
+studentName:$("studentName").value.trim(),
+collegeName:college?$("collegeName").value.trim():"",
+department:college?$("department").value.trim():"",
+course:college?$("course").value.trim():"",
+classYear:college?$("classYear").value:"",
+district:college?$("district").value.trim():"",
+otherCategory:college?"":$("otherCategory").value.trim(),
+features:checkedFeatures(),
+likes:$("likes").value.trim(),
+usage:$("usage").value,
+changes:$("changes").value,
+feedback:$("feedback").value.trim(),
+suggestions:$("suggestions").value.trim(),
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+};
 
-    const selectedType = userType.value;
-    const isCollege = selectedType === "College Student";
+if(!data.studentName||!data.feedback){
+$("status").textContent="Please enter your name and feedback.";
+return;
+}
 
-    if (!selectedType) {
-        statusBox.textContent = "Please select your category.";
-        return;
-    }
+submitting=true;
+$("submitBtn").disabled=true;
+$("submitBtn").textContent="Submitting...";
+$("status").textContent="";
 
-    if (isCollege) {
-        const requiredIds = ["collegeName", "department", "course", "classYear"];
-        for (const id of requiredIds) {
-            if (!document.getElementById(id).value.trim()) {
-                statusBox.textContent = "Please fill in all required college details.";
-                document.getElementById(id).focus();
-                return;
-            }
-        }
-    }
+try{
+await db.collection("feedback").add(data);
+$("status").textContent="Thank you! Your feedback was submitted successfully.";
+form.reset();
+updateFields();
 
-    const data = {
-        userType: selectedType,
-        studentName: document.getElementById("studentName").value.trim(),
-        collegeName: isCollege ? document.getElementById("collegeName").value.trim() : "",
-        department: isCollege ? document.getElementById("department").value.trim() : "",
-        course: isCollege ? document.getElementById("course").value.trim() : "",
-        classYear: isCollege ? document.getElementById("classYear").value : "",
-        district: isCollege ? document.getElementById("district").value.trim() : "",
-        otherCategory: isCollege ? "" : document.getElementById("otherCategory").value.trim(),
-        features: getCheckedValues("features"),
-        likes: document.getElementById("likes").value.trim(),
-        usage: document.getElementById("usage").value,
-        changes: document.getElementById("changes").value,
-        feedback: document.getElementById("feedback").value.trim(),
-        suggestions: document.getElementById("suggestions").value.trim(),
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    };
-
-    if (!data.studentName || !data.feedback) {
-        statusBox.textContent = "Please enter your name and feedback.";
-        return;
-    }
-
-    isLoading = true;
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
-    statusBox.textContent = "";
-
-    try {
-        await db.collection("feedback").add(data);
-        statusBox.textContent = "Thank you! Your feedback has been submitted successfully.";
-        form.reset();
-        updateCategoryFields();
-
-        lastDocument = null;
-        hasMore = true;
-        feedbackList.replaceChildren();
-        await loadFeedback();
-    } catch (error) {
-        console.error("Feedback submission error:", error);
-        statusBox.textContent = "Sorry, feedback could not be submitted. Please try again.";
-    } finally {
-        isLoading = false;
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Feedback";
-    }
+lastDocument=null;
+hasMore=true;
+$("feedbackList").replaceChildren();
+$("loadMore").style.display="none";
+await loadFeedback();
+}catch(error){
+console.error(error);
+$("status").textContent="Submission failed. Please try again.";
+}finally{
+submitting=false;
+$("submitBtn").disabled=false;
+$("submitBtn").textContent="Submit Feedback";
+}
 });
 
-function addTextLine(parent, text, className) {
-    if (!text) return;
-    const p = document.createElement("p");
-    if (className) p.className = className;
-    p.textContent = text;
-    parent.appendChild(p);
+function addLine(parent,value,className=""){
+if(!value)return;
+const p=document.createElement("p");
+p.textContent=value;
+if(className)p.className=className;
+parent.appendChild(p);
 }
 
-function displayFeedback(doc) {
-    const item = doc.data();
-    const card = document.createElement("article");
-    card.className = "feedback-card";
+function showFeedback(doc){
+const d=doc.data();
+const card=document.createElement("article");
+card.className="feedback-card";
 
-    const heading = document.createElement("h3");
-    heading.textContent = item.studentName || "User";
-    card.appendChild(heading);
+const h=document.createElement("h3");
+h.textContent=d.studentName||"User";
+card.appendChild(h);
 
-    addTextLine(card, item.userType || "", "small-detail");
+addLine(card,d.userType,"small");
 
-    if (item.userType === "College Student") {
-        addTextLine(card, [item.collegeName, item.department, item.course, item.classYear, item.district]
-            .filter(Boolean).join(" • "), "small-detail");
-    } else if (item.otherCategory) {
-        addTextLine(card, item.otherCategory, "small-detail");
-    }
-
-    addTextLine(card, item.feedback || item.suggestions || "");
-    addTextLine(card, item.likes ? "Likes: " + item.likes : "");
-    addTextLine(card, item.features && item.features.length
-        ? "Features used: " + item.features.join(", ") : "", "small-detail");
-    addTextLine(card, item.usage ? "Usage: " + item.usage : "", "small-detail");
-    addTextLine(card, item.changes ? "Improvements: " + item.changes : "", "small-detail");
-    addTextLine(card, item.suggestions ? "Suggestions: " + item.suggestions : "");
-
-    feedbackList.appendChild(card);
+if(d.userType==="College Student"){
+addLine(card,[d.collegeName,d.department,d.course,d.classYear,d.district].filter(Boolean).join(" • "),"small");
+}else{
+addLine(card,d.otherCategory,"small");
 }
 
-async function loadFeedback() {
-    if (isLoading || !hasMore) return;
+addLine(card,d.feedback);
+addLine(card,d.likes?"Likes: "+d.likes:"");
+addLine(card,d.features?.length?"Features: "+d.features.join(", "):"","small");
+addLine(card,d.usage?"Usage: "+d.usage:"","small");
+addLine(card,d.changes?"Improvements: "+d.changes:"","small");
+addLine(card,d.suggestions?"Suggestions: "+d.suggestions:"");
 
-    isLoading = true;
-    loadMoreBtn.disabled = true;
-    listStatus.textContent = "Loading...";
-
-    try {
-        let query = db.collection("feedback")
-            .orderBy("createdAt", "desc")
-            .limit(10);
-
-        if (lastDocument) {
-            query = query.startAfter(lastDocument);
-        }
-
-        const snapshot = await query.get();
-
-        snapshot.forEach(doc => {
-            displayFeedback(doc);
-        });
-
-        if (!snapshot.empty) {
-            lastDocument = snapshot.docs[snapshot.docs.length - 1];
-        }
-
-        if (snapshot.size < 10) {
-            hasMore = false;
-            loadMoreBtn.style.display = "none";
-            listStatus.textContent = snapshot.empty && !lastDocument
-                ? "No feedback yet. Be the first to share your feedback!"
-                : "You have reached the end of the feedback.";
-        } else {
-            loadMoreBtn.style.display = "block";
-            listStatus.textContent = "";
-        }
-
-    } catch (error) {
-        console.error("Feedback loading error:", error);
-        listStatus.textContent = "Unable to load feedback. Please refresh the page.";
-    } finally {
-        isLoading = false;
-        loadMoreBtn.disabled = false;
-    }
+$("feedbackList").appendChild(card);
 }
 
-loadMoreBtn.addEventListener("click", loadFeedback);
+async function loadFeedback(){
+if(loadingList||!hasMore)return;
+loadingList=true;
+$("loadMore").disabled=true;
+$("listStatus").textContent="Loading...";
 
-updateCategoryFields();
+try{
+let query=db.collection("feedback").orderBy("createdAt","desc").limit(10);
+if(lastDocument)query=query.startAfter(lastDocument);
+
+const snapshot=await query.get();
+snapshot.forEach(showFeedback);
+
+if(!snapshot.empty)lastDocument=snapshot.docs[snapshot.docs.length-1];
+
+if(snapshot.size<10){
+hasMore=false;
+$("loadMore").style.display="none";
+$("listStatus").textContent=lastDocument?
+"You have reached the end of feedback.":
+"No feedback yet. Be the first to share!";
+}else{
+$("loadMore").style.display="block";
+$("listStatus").textContent="";
+}
+}catch(error){
+console.error(error);
+$("listStatus").textContent="Unable to load feedback. Please refresh.";
+}finally{
+loadingList=false;
+$("loadMore").disabled=false;
+}
+}
+
+$("loadMore").addEventListener("click",loadFeedback);
+updateFields();
 loadFeedback();
 </script>
 </body>
 </html>
-
