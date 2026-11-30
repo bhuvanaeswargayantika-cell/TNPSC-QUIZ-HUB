@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Feedback | TNPSC QUIZ HUB</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f6f3;
+    color: #222;
+}
+
+header {
+    background: #176b45;
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+h2 {
+    color: #176b45;
+}
+
+h3 {
+    margin-top: 24px;
+    color: #333;
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.option {
+    display: block;
+    margin: 12px 0;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #176b45;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #105333;
+}
+
+.home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #176b45;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TNPSC QUIZ HUB</h1>
+    <p>Student Feedback</p>
+</header>
+
+<div class="container">
+
+<h2>Share Your Learning Experience</h2>
+<p>Your feedback will help us improve TNPSC QUIZ HUB.</p>
+
+<form id="feedbackForm">
+
+<label>Student Name</label>
+<input type="text" id="studentName" required>
+
+<label>College Name</label>
+<input type="text" id="collegeName" required>
+
+<label>Department</label>
+<input type="text" id="department" required>
+
+<label>Class / Year</label>
+<input type="text" id="classYear" required>
+
+<h3>1. Which features did you use?</h3>
+<label class="option"><input type="checkbox" name="features" value="Study Materials"> Study Materials</label>
+<label class="option"><input type="checkbox" name="features" value="Online Quiz"> Online Quiz</label>
+<label class="option"><input type="checkbox" name="features" value="Mock Tests"> Mock Tests</label>
+<label class="option"><input type="checkbox" name="features" value="Current Affairs"> Current Affairs</label>
+
+<h3>2. What did you like about this website?</h3>
+<label class="option"><input type="checkbox" name="likes" value="Easy to Use"> Easy to Use</label>
+<label class="option"><input type="checkbox" name="likes" value="Useful Questions"> Useful Questions</label>
+<label class="option"><input type="checkbox" name="likes" value="Clear Explanations"> Clear Explanations</label>
+<label class="option"><input type="checkbox" name="likes" value="Tamil Content"> Tamil Content</label>
+
+<h3>3. How often have you used this website?</h3>
+<select id="usage" required>
+    <option value="">Select an option</option>
+    <option>First Time</option>
+    <option>2–5 Times</option>
+    <option>6–10 Times</option>
+    <option>More than 10 Times</option>
+</select>
+
+<h3>4. Do you suggest any changes?</h3>
+<label class="option"><input type="radio" name="changes" value="No Changes" required> No Changes</label>
+<label class="option"><input type="radio" name="changes" value="Yes"> Yes</label>
+
+<h3>5. Your Suggestions</h3>
+<textarea id="suggestions" placeholder="Write your suggestions here..."></textarea>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+<a class="home" href="index.html">← Back to Home</a>
+
+</div>
+
+<footer>
+    © TNPSC QUIZ HUB | Student Feedback
+</footer>
+
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Thank you for your valuable feedback!");
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
