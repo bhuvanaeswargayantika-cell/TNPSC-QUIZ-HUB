@@ -3,128 +3,51 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Feedback | TNPSC QUIZ HUB</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f6f3;
-    color: #222;
-}
-
-header {
-    background: #176b45;
-    color: white;
-    text-align: center;
-    padding: 25px 12px;
-}
-
-header h1 {
-    margin: 0;
-}
-
-.container {
-    max-width: 750px;
-    margin: 25px auto;
-    padding: 25px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #0002;
-}
-
-h2 {
-    color: #176b45;
-}
-
-h3 {
-    margin-top: 24px;
-    color: #333;
-}
-
-input[type="text"],
-select,
-textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0 15px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-.option {
-    display: block;
-    margin: 12px 0;
-}
-
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 7px;
-    background: #176b45;
-    color: white;
-    font-size: 17px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #105333;
-}
-
-.home {
-    display: block;
-    text-align: center;
-    margin-top: 20px;
-    color: #176b45;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #555;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f6f3;color:#222}
+header{background:#176b45;color:white;text-align:center;padding:22px}
+.container{max-width:750px;margin:25px auto;padding:22px;background:white;border-radius:12px}
+h2,h3{color:#176b45}
+input[type=text],select,textarea{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #ccc;border-radius:7px}
+.option{display:block;margin:12px 0}
+textarea{min-height:90px}
+button{padding:12px 22px;background:#176b45;color:white;border:0;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.5}
+#submitBtn,#loadMore{width:100%;font-size:16px}
+.comment{border:1px solid #ddd;padding:15px;margin:14px 0;border-radius:9px;background:#fafafa}
+.comment strong{color:#176b45}
+.comment small{color:#666}
+.home{display:block;text-align:center;margin:20px;color:#176b45;text-decoration:none}
+#status{margin:12px 0;font-weight:bold}
 </style>
 </head>
-
 <body>
 
 <header>
-    <h1>TNPSC QUIZ HUB</h1>
-    <p>Student Feedback</p>
+<h1>TNPSC QUIZ HUB</h1>
+<p>Student Feedback</p>
 </header>
 
 <div class="container">
-
 <h2>Share Your Learning Experience</h2>
-<p>Your feedback will help us improve TNPSC QUIZ HUB.</p>
+<p>Your feedback helps us improve this website.</p>
 
 <form id="feedbackForm">
 
 <label>Student Name</label>
-<input type="text" id="studentName" required>
+<input id="studentName" type="text" maxlength="80" required>
 
 <label>College Name</label>
-<input type="text" id="collegeName" required>
+<input id="collegeName" type="text" maxlength="150" required>
 
 <label>Department</label>
-<input type="text" id="department" required>
+<input id="department" type="text" maxlength="100" required>
 
 <label>Class / Year</label>
-<input type="text" id="classYear" required>
+<input id="classYear" type="text" maxlength="50" required>
 
 <h3>1. Which features did you use?</h3>
 <label class="option"><input type="checkbox" name="features" value="Study Materials"> Study Materials</label>
@@ -132,7 +55,7 @@ footer {
 <label class="option"><input type="checkbox" name="features" value="Mock Tests"> Mock Tests</label>
 <label class="option"><input type="checkbox" name="features" value="Current Affairs"> Current Affairs</label>
 
-<h3>2. What did you like about this website?</h3>
+<h3>2. What did you like?</h3>
 <label class="option"><input type="checkbox" name="likes" value="Easy to Use"> Easy to Use</label>
 <label class="option"><input type="checkbox" name="likes" value="Useful Questions"> Useful Questions</label>
 <label class="option"><input type="checkbox" name="likes" value="Clear Explanations"> Clear Explanations</label>
@@ -140,11 +63,11 @@ footer {
 
 <h3>3. How often have you used this website?</h3>
 <select id="usage" required>
-    <option value="">Select an option</option>
-    <option>First Time</option>
-    <option>2–5 Times</option>
-    <option>6–10 Times</option>
-    <option>More than 10 Times</option>
+<option value="">Select</option>
+<option>First Time</option>
+<option>2–5 Times</option>
+<option>6–10 Times</option>
+<option>More than 10 Times</option>
 </select>
 
 <h3>4. Do you suggest any changes?</h3>
@@ -152,28 +75,169 @@ footer {
 <label class="option"><input type="radio" name="changes" value="Yes"> Yes</label>
 
 <h3>5. Your Suggestions</h3>
-<textarea id="suggestions" placeholder="Write your suggestions here..."></textarea>
+<textarea id="suggestions" maxlength="1000" placeholder="Write your suggestions..."></textarea>
 
-<button type="submit">Submit Feedback</button>
-
+<button id="submitBtn" type="submit">Submit Feedback</button>
+<p id="status" role="status"></p>
 </form>
 
-<a class="home" href="index.html">← Back to Home</a>
+<hr>
+<h2>Students' Feedback</h2>
+<div id="commentsList">Loading feedback...</div>
+<button id="loadMore" type="button" style="display:none">Load More</button>
 
+<a class="home" href="index.html">← Back to Home</a>
 </div>
 
-<footer>
-    © TNPSC QUIZ HUB | Student Feedback
-</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 
 <script>
-document.getElementById("feedbackForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+// Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBzqQ8kAn2JCRQOwf9USuKlJkBasnoG0fM",
+  authDomain: "tnpsc-quiz-hub.firebaseapp.com",
+  projectId: "tnpsc-quiz-hub",
+  storageBucket: "tnpsc-quiz-hub.firebasestorage.app",
+  messagingSenderId: "20219954178",
+  appId: "1:20219954178:web:1696f17c3836039175131b",
+  measurementId: "G-9C2PWSV7P7"
+};
 
-    alert("Thank you for your valuable feedback!");
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 
-    this.reset();
+const form = document.getElementById("feedbackForm");
+const statusBox = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+const commentsList = document.getElementById("commentsList");
+const loadMoreBtn = document.getElementById("loadMore");
+
+let lastDocument = null;
+let loading = false;
+let allLoaded = false;
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  if (loading) return;
+
+  const changes = document.querySelector('input[name="changes"]:checked');
+  if (!changes) {
+    statusBox.textContent = "Please select an option.";
+    return;
+  }
+
+  const data = {
+    studentName: document.getElementById("studentName").value.trim(),
+    collegeName: document.getElementById("collegeName").value.trim(),
+    department: document.getElementById("department").value.trim(),
+    classYear: document.getElementById("classYear").value.trim(),
+    features: [...document.querySelectorAll('input[name="features"]:checked')].map(x => x.value),
+    likes: [...document.querySelectorAll('input[name="likes"]:checked')].map(x => x.value),
+    usage: document.getElementById("usage").value,
+    changes: changes.value,
+    suggestions: document.getElementById("suggestions").value.trim(),
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  if (!data.studentName || !data.collegeName || !data.department || !data.classYear || !data.usage) {
+    statusBox.textContent = "Please fill all required fields.";
+    return;
+  }
+
+  loading = true;
+  submitBtn.disabled = true;
+  statusBox.textContent = "Submitting feedback...";
+
+  try {
+    await db.collection("feedback").add(data);
+    form.reset();
+    statusBox.textContent = "Thank you! Your feedback has been submitted.";
+    lastDocument = null;
+    allLoaded = false;
+    commentsList.innerHTML = "";
+    await loadFeedback();
+  } catch (error) {
+    console.error(error);
+    statusBox.textContent = "Could not submit feedback. Please try again.";
+  } finally {
+    loading = false;
+    submitBtn.disabled = false;
+  }
 });
+
+async function loadFeedback() {
+  if (loading || allLoaded) return;
+  loading = true;
+  loadMoreBtn.disabled = true;
+
+  try {
+    let query = db.collection("feedback")
+      .orderBy("createdAt", "desc")
+      .limit(10);
+
+    if (lastDocument) {
+      query = query.startAfter(lastDocument);
+    }
+
+    const snapshot = await query.get();
+
+    if (snapshot.empty) {
+      allLoaded = true;
+      if (!lastDocument) commentsList.textContent = "No feedback yet. Be the first to share!";
+      loadMoreBtn.style.display = "none";
+      return;
+    }
+
+    snapshot.forEach(doc => {
+      const item = doc.data();
+      const card = document.createElement("div");
+      card.className = "comment";
+
+      const name = document.createElement("strong");
+      name.textContent = item.studentName || "Student";
+
+      const details = document.createElement("p");
+      details.textContent =
+        (item.collegeName || "") + " | " +
+        (item.department || "") + " | " +
+        (item.classYear || "");
+
+      const feedback = document.createElement("p");
+      feedback.textContent = "Liked: " + (item.likes || []).join(", ");
+
+      const suggestions = document.createElement("p");
+      suggestions.textContent = item.suggestions || "No suggestions provided.";
+
+      const features = document.createElement("small");
+      features.textContent = "Features used: " + (item.features || []).join(", ");
+
+      card.append(name, details, feedback, suggestions, features);
+      commentsList.appendChild(card);
+    });
+
+    lastDocument = snapshot.docs[snapshot.docs.length - 1];
+
+    if (snapshot.size < 10) {
+      allLoaded = true;
+      loadMoreBtn.style.display = "none";
+    } else {
+      loadMoreBtn.style.display = "block";
+    }
+
+  } catch (error) {
+    console.error(error);
+    commentsList.textContent = "Unable to load feedback. Please try again later.";
+  } finally {
+    loading = false;
+    loadMoreBtn.disabled = false;
+  }
+}
+
+loadMoreBtn.addEventListener("click", loadFeedback);
+
+loadFeedback();
 </script>
 
 </body>
