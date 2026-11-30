@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://bhuvanaeswargayantika-cell.github.io/TNPSC-QUIZ-HUB/sitemap.xml
