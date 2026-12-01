@@ -1,1 +1,139 @@
 
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Materials | TNPSC Quiz Hub</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    margin: 0;
+    padding: 20px;
+    color: #172554;
+}
+h1, h2 { text-align: center; }
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    gap: 15px;
+}
+.card {
+    background: white;
+    padding: 22px 10px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #0001;
+    font-weight: bold;
+    border: 1px solid #e2e8f0;
+}
+.card:hover {
+    background: #dbeafe;
+}
+.books {
+    background: white;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+}
+a {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 5px;
+    border-radius: 7px;
+    background: #1d4ed8;
+    color: white;
+    text-decoration: none;
+}
+#subjects, #bookList { margin-top: 25px; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>📚 STUDY MATERIALS</h1>
+<p style="text-align:center">6th to 12th Standard Textbooks</p>
+
+<h2>Select Your Class</h2>
+<div class="grid" id="classes"></div>
+
+<div id="subjects"></div>
+<div id="bookList"></div>
+
+</div>
+
+<script>
+const subjects = [
+    "Tamil",
+    "Science",
+    "Maths",
+    "Social-Science"
+];
+
+const classes = ["6th","7th","8th","9th","10th","11th","12th"];
+
+const classArea = document.getElementById("classes");
+const subjectArea = document.getElementById("subjects");
+const bookArea = document.getElementById("bookList");
+
+classes.forEach(grade => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.textContent = grade + " Standard";
+    card.onclick = () => showSubjects(grade);
+    classArea.appendChild(card);
+});
+
+function showSubjects(grade) {
+    subjectArea.innerHTML = "<h2>" + grade +
+        " Standard - Select Subject</h2>";
+
+    bookArea.innerHTML = "";
+
+    const grid = document.createElement("div");
+    grid.className = "grid";
+
+    subjects.forEach(subject => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.textContent = subject;
+        card.onclick = () => showBooks(grade, subject);
+        grid.appendChild(card);
+    });
+
+    subjectArea.appendChild(grid);
+}
+
+function showBooks(grade, subject) {
+    bookArea.innerHTML =
+        "<h2>" + grade + " - " + subject + "</h2>";
+
+    const terms = ["Term-1", "Term-2", "Term-3"];
+
+    terms.forEach(term => {
+        const path = "materials/" + grade + "/" +
+                     subject + "/" + term + ".pdf";
+
+        const book = document.createElement("div");
+        book.className = "books";
+
+        book.innerHTML =
+            "<h3>" + term + "</h3>" +
+            '<a href="' + path + '" target="_blank">READ PDF</a>' +
+            '<a href="' + path + '" download>DOWNLOAD PDF</a>';
+
+        bookArea.appendChild(book);
+    });
+}
+</script>
+</body>
+</html>
+
