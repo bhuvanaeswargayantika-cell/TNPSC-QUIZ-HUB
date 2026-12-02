@@ -1,118 +1,172 @@
 
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Study Materials | TNPSC Quiz Hub</title>
+<title>TNPSC QUIZ HUB - Study Materials</title>
 
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f6fc;
-    margin: 0;
-    padding: 20px;
-    color: #172554;
+* {
+    box-sizing: border-box;
 }
 
-h1, h2 {
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+}
+
+header {
+    background: linear-gradient(135deg, #24105c, #5932a8);
+    color: white;
     text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-bottom: 0;
 }
 
 .container {
-    max-width: 950px;
+    max-width: 1100px;
     margin: auto;
+    padding: 20px;
 }
 
-.grid {
+h2 {
+    color: #352071;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.class-grid,
+.subject-grid,
+.term-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 15px;
 }
 
 .card {
     background: white;
-    padding: 22px 10px;
+    padding: 20px 12px;
     border-radius: 12px;
     text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
     cursor: pointer;
-    box-shadow: 0 3px 12px #0001;
-    font-weight: bold;
-    border: 1px solid #e2e8f0;
+    border: 2px solid transparent;
+    transition: 0.2s;
 }
 
 .card:hover {
-    background: #dbeafe;
+    border-color: #6841b5;
+    transform: translateY(-3px);
 }
 
-.books {
+.card h3 {
+    color: #45258a;
+    margin: 5px 0;
+}
+
+.section {
+    display: none;
+    margin-top: 30px;
+}
+
+.section.active {
+    display: block;
+}
+
+.term-card {
     background: white;
-    padding: 15px;
-    margin: 12px 0;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #0001;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
 }
 
-.button {
-    display: inline-block;
-    padding: 11px 16px;
-    margin: 5px;
+.term-card h3 {
+    color: #45258a;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
     border: none;
     border-radius: 7px;
-    background: #1d4ed8;
     color: white;
+    font-size: 15px;
+    font-weight: bold;
     text-decoration: none;
     cursor: pointer;
-    font-weight: bold;
 }
 
-.button:hover {
-    background: #1e40af;
+.read-btn {
+    background: #2466c5;
 }
 
-.download {
-    background: #15803d;
+.download-btn {
+    background: #168447;
 }
 
-.download:hover {
-    background: #166534;
-}
-
-#subjects, #bookList {
-    margin-top: 25px;
+.btn:hover {
+    opacity: 0.88;
 }
 
 #pdfViewer {
     display: none;
-    margin-top: 25px;
-    padding: 12px;
+    margin-top: 30px;
     background: white;
+    padding: 12px;
     border-radius: 10px;
+}
+
+#pdfViewer h3 {
+    color: #352071;
+    text-align: center;
 }
 
 #pdfFrame {
     width: 100%;
     height: 750px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #ccc;
+    border-radius: 8px;
 }
 
-.closeBtn {
-    background: #dc2626;
+.back-btn {
+    background: #555;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #24105c;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
 }
 
 @media(max-width:600px) {
-    body {
-        padding: 10px;
-    }
-
-    .button {
-        display: block;
-        text-align: center;
+    header h1 {
+        font-size: 23px;
     }
 
     #pdfFrame {
-        height: 600px;
+        height: 550px;
     }
 }
 </style>
@@ -120,35 +174,42 @@ h1, h2 {
 
 <body>
 
+<header>
+    <h1>TNPSC QUIZ HUB</h1>
+    <p>CLASS WISE STUDY MATERIALS</p>
+</header>
+
 <div class="container">
 
-<h1>📚 STUDY MATERIALS</h1>
+    <div id="classSection">
+        <h2>SELECT YOUR CLASS</h2>
+        <div class="class-grid" id="classGrid"></div>
+    </div>
 
-<p style="text-align:center">
-6th to 12th Standard Textbooks
-</p>
+    <div id="subjectSection" class="section">
+        <button class="back-btn" onclick="goBack('class')">← Back</button>
+        <h2 id="subjectHeading">SELECT SUBJECT</h2>
+        <div class="subject-grid" id="subjectGrid"></div>
+    </div>
 
-<h2>Select Your Class</h2>
+    <div id="termSection" class="section">
+        <button class="back-btn" onclick="goBack('subject')">← Back</button>
+        <h2 id="termHeading">SELECT TERM</h2>
+        <div class="term-grid" id="termGrid"></div>
+    </div>
 
-<div class="grid" id="classes"></div>
-
-<div id="subjects"></div>
-
-<div id="bookList"></div>
-
-<div id="pdfViewer">
-
-    <h2 id="pdfTitle">Study Material</h2>
-
-    <button class="button closeBtn" onclick="closePDF()">
-        ✖ CLOSE PDF
-    </button>
-
-    <iframe id="pdfFrame" title="PDF Viewer"></iframe>
-
-</div>
+    <div id="pdfViewer">
+        <button class="back-btn" onclick="closePDF()">← Close PDF</button>
+        <h3 id="pdfTitle">Study Material PDF</h3>
+        <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+    </div>
 
 </div>
+
+<footer>
+    <p>TNPSC QUIZ HUB</p>
+    <p>Learn • Practice • Test • Improve</p>
+</footer>
 
 <script>
 
@@ -159,170 +220,127 @@ const subjects = [
     "Social-Science"
 ];
 
-const classes = [
-    "6th",
-    "7th",
-    "8th",
-    "9th",
-    "10th",
-    "11th",
-    "12th"
-];
+let selectedClass = "";
+let selectedSubject = "";
 
-const siteURL =
+const pdfFiles = {
+    "6th": {
+        "Tamil": {
+            "Term-1": "6th TAMIL TERM I.pdf"
+        }
+    }
+};
+
+const baseURL =
 "https://bhuvanaeswargayantika-cell.github.io/TNPSC-QUIZ-HUB/";
 
-const classArea = document.getElementById("classes");
-const subjectArea = document.getElementById("subjects");
-const bookArea = document.getElementById("bookList");
+const classGrid = document.getElementById("classGrid");
 
-
-// DISPLAY CLASSES
-
-classes.forEach(grade => {
-
+for (let i = 6; i <= 12; i++) {
     const card = document.createElement("div");
-
     card.className = "card";
-    card.textContent = grade + " Standard";
+    card.innerHTML = `<h3>${i}th Standard</h3>`;
+    card.onclick = () => selectClass(i + "th");
+    classGrid.appendChild(card);
+}
 
-    card.onclick = () => showSubjects(grade);
+function selectClass(className) {
+    selectedClass = className;
 
-    classArea.appendChild(card);
+    document.getElementById("classSection").style.display = "none";
+    document.getElementById("subjectSection").classList.add("active");
 
-});
+    document.getElementById("subjectHeading").textContent =
+        selectedClass + " - SELECT SUBJECT";
 
-
-// DISPLAY SUBJECTS
-
-function showSubjects(grade) {
-
-    subjectArea.innerHTML =
-        "<h2>" + grade + " Standard - Select Subject</h2>";
-
-    bookArea.innerHTML = "";
-
-    closePDF();
-
-    const grid = document.createElement("div");
-
-    grid.className = "grid";
+    const grid = document.getElementById("subjectGrid");
+    grid.innerHTML = "";
 
     subjects.forEach(subject => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>${subject}</h3>`;
+        card.onclick = () => selectSubject(subject);
+        grid.appendChild(card);
+    });
+}
+
+function selectSubject(subject) {
+    selectedSubject = subject;
+
+    document.getElementById("subjectSection").classList.remove("active");
+    document.getElementById("termSection").classList.add("active");
+
+    document.getElementById("termHeading").textContent =
+        selectedClass + " " + subject + " - SELECT TERM";
+
+    const grid = document.getElementById("termGrid");
+    grid.innerHTML = "";
+
+    ["Term-1", "Term-2", "Term-3"].forEach(term => {
 
         const card = document.createElement("div");
+        card.className = "term-card";
 
-        card.className = "card";
-        card.textContent = subject;
+        const pdfName = pdfFiles[selectedClass]?.[selectedSubject]?.[term];
 
-        card.onclick = () => showBooks(grade, subject);
+        card.innerHTML = `
+            <h3>${term.replace("-", " ")}</h3>
+            ${
+                pdfName
+                ? `
+                    <button class="btn read-btn"
+                    onclick="readPDF('${encodeURIComponent(pdfName)}')">
+                    READ PDF
+                    </button>
+
+                    <a class="btn download-btn"
+                    href="${baseURL + encodeURIComponent(pdfName)}"
+                    download="${pdfName}">
+                    DOWNLOAD PDF
+                    </a>
+                `
+                : `
+                    <p>PDF will be available soon.</p>
+                `
+            }
+        `;
 
         grid.appendChild(card);
-
     });
-
-    subjectArea.appendChild(grid);
-
 }
 
-
-// DISPLAY BOOKS
-
-function showBooks(grade, subject) {
-
-    bookArea.innerHTML =
-        "<h2>" + grade + " - " + subject + "</h2>";
-
-    closePDF();
-
-    const terms = ["Term-1", "Term-2", "Term-3"];
-
-    terms.forEach(term => {
-
-        let pdfURL =
-            siteURL + "materials/" + grade + "/" +
-            subject + "/" + term + ".pdf";
-
-        // 6th Tamil Term-1 uploaded PDF
-
-        if (
-            grade === "6th" &&
-            subject === "Tamil" &&
-            term === "Term-1"
-        ) {
-            pdfURL =
-                siteURL + "6th%20TAMIL%20TERM%20I.pdf";
-        }
-
-        const book = document.createElement("div");
-
-        book.className = "books";
-
-        const heading = document.createElement("h3");
-        heading.textContent = term;
-
-        // READ PDF BUTTON
-
-        const readButton = document.createElement("button");
-
-        readButton.className = "button";
-        readButton.textContent = "📖 READ PDF";
-
-        readButton.onclick = () => {
-            openPDF(pdfURL, grade, subject, term);
-        };
-
-        // DOWNLOAD PDF BUTTON
-
-        const downloadButton = document.createElement("a");
-
-        downloadButton.className = "button download";
-        downloadButton.textContent = "⬇ DOWNLOAD PDF";
-        downloadButton.href = pdfURL;
-        downloadButton.setAttribute("download", "");
-
-        book.appendChild(heading);
-        book.appendChild(readButton);
-        book.appendChild(downloadButton);
-
-        bookArea.appendChild(book);
-
-    });
-
-}
-
-
-// OPEN PDF INSIDE STUDY MATERIALS
-
-function openPDF(pdfURL, grade, subject, term) {
-
-    const viewer = document.getElementById("pdfViewer");
-
-    const frame = document.getElementById("pdfFrame");
+function readPDF(encodedName) {
+    const pdfURL = baseURL + encodedName;
 
     document.getElementById("pdfTitle").textContent =
-        grade + " Standard - " + subject + " - " + term;
+        selectedClass + " " + selectedSubject + " Study Material";
 
-    frame.src = pdfURL;
+    document.getElementById("pdfFrame").src = pdfURL;
 
-    viewer.style.display = "block";
+    document.getElementById("pdfViewer").style.display = "block";
 
-    viewer.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+    document.getElementById("pdfViewer").scrollIntoView({
+        behavior: "smooth"
     });
-
 }
 
-
-// CLOSE PDF
-
 function closePDF() {
-
     document.getElementById("pdfFrame").src = "";
-
     document.getElementById("pdfViewer").style.display = "none";
+}
 
+function goBack(section) {
+    document.getElementById("subjectSection").classList.remove("active");
+    document.getElementById("termSection").classList.remove("active");
+
+    if (section === "class") {
+        document.getElementById("classSection").style.display = "block";
+    }
+
+    if (section === "subject") {
+        document.getElementById("subjectSection").classList.add("active");
+    }
 }
 
 </script>
