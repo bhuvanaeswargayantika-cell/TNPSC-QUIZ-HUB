@@ -54,18 +54,18 @@ h1, h2 {
     box-shadow: 0 3px 12px #0001;
 }
 
-button {
-    padding: 11px 16px;
+.download-btn {
+    display: inline-block;
+    padding: 12px 18px;
     margin: 5px;
-    border: none;
     border-radius: 7px;
     background: #1d4ed8;
     color: white;
-    cursor: pointer;
+    text-decoration: none;
     font-weight: bold;
 }
 
-button:hover {
+.download-btn:hover {
     background: #1e40af;
 }
 
@@ -73,52 +73,17 @@ button:hover {
     margin-top: 25px;
 }
 
-#pdfViewer {
-    display: none;
-    margin-top: 25px;
-    background: #e2e8f0;
-    padding: 12px;
-    border-radius: 10px;
-}
-
-#pdfPages {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-}
-
-.pdf-page {
-    display: block;
-    width: 100%;
-    max-width: 850px;
-    height: auto;
-    background: white;
-    box-shadow: 0 2px 8px #0002;
-}
-
-.closeBtn {
-    background: #dc2626;
-}
-
-#pdfStatus {
-    text-align: center;
-    padding: 15px;
-    font-weight: bold;
-}
-
 @media(max-width:600px) {
     body {
         padding: 10px;
     }
 
-    #pdfViewer {
-        padding: 5px;
+    .download-btn {
+        display: block;
+        text-align: center;
     }
 }
 </style>
-
 </head>
 
 <body>
@@ -139,32 +104,9 @@ button:hover {
 
 <div id="bookList"></div>
 
-<div id="pdfViewer">
-
-    <h2 id="pdfTitle">Study Material</h2>
-
-    <p id="pdfStatus">Loading PDF...</p>
-
-    <div id="pdfPages"></div>
-
-    <div style="text-align:center;margin-top:20px">
-        <button class="closeBtn" onclick="closePDF()">
-            ✖ CLOSE PDF
-        </button>
-    </div>
-
 </div>
-
-</div>
-
-<!-- PDF.js Library -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script>
-
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
 const subjects = [
     "Tamil",
@@ -183,14 +125,12 @@ const classes = [
     "12th"
 ];
 
-const siteURL =
-"https://bhuvanaeswargayantika-cell.github.io/TNPSC-QUIZ-HUB/";
-
 const classArea = document.getElementById("classes");
 const subjectArea = document.getElementById("subjects");
 const bookArea = document.getElementById("bookList");
 
-let currentPDF = null;
+const siteURL =
+"https://bhuvanaeswargayantika-cell.github.io/TNPSC-QUIZ-HUB/";
 
 
 // DISPLAY CLASSES
@@ -218,8 +158,6 @@ function showSubjects(grade) {
 
     bookArea.innerHTML = "";
 
-    closePDF();
-
     const grid = document.createElement("div");
 
     grid.className = "grid";
@@ -242,14 +180,12 @@ function showSubjects(grade) {
 }
 
 
-// DISPLAY TERMS
+// DISPLAY DOWNLOAD LINKS
 
 function showBooks(grade, subject) {
 
     bookArea.innerHTML =
         "<h2>" + grade + " - " + subject + "</h2>";
-
-    closePDF();
 
     const terms = [
         "Term-1",
@@ -259,12 +195,14 @@ function showBooks(grade, subject) {
 
     terms.forEach(term => {
 
-        let pdfURL =
-            siteURL + "materials/" +
-            grade + "/" + subject + "/" +
+        let fileName =
             term + ".pdf";
 
-        // 6th Standard Tamil Term-1
+        let path =
+            "materials/" + grade + "/" +
+            subject + "/" + fileName;
+
+        // Uploaded 6th Tamil Term-1 PDF
 
         if (
             grade === "6th" &&
@@ -272,8 +210,15 @@ function showBooks(grade, subject) {
             term === "Term-1"
         ) {
 
-            pdfURL =
+            path =
             siteURL + "6th%20TAMIL%20TERM%20I.pdf";
+
+        } else {
+
+            path =
+            siteURL +
+            "materials/" + grade + "/" +
+            subject + "/" + fileName;
 
         }
 
@@ -282,150 +227,24 @@ function showBooks(grade, subject) {
         book.className = "books";
 
         const heading = document.createElement("h3");
+
         heading.textContent = term;
 
-        const readButton = document.createElement("button");
+        const downloadLink = document.createElement("a");
 
-        readButton.textContent = "📖 READ PDF";
+        downloadLink.href = path;
+        downloadLink.setAttribute("download", "");
+        downloadLink.className = "download-btn";
 
-        readButton.onclick = () => {
-            openPDF(pdfURL, grade, subject, term);
-        };
-
-        const openButton = document.createElement("button");
-
-        openButton.textContent = "📘 OPEN MATERIAL";
-
-        openButton.onclick = () => {
-            openPDF(pdfURL, grade, subject, term);
-        };
+        downloadLink.textContent =
+            "⬇ DOWNLOAD " + term + " PDF";
 
         book.appendChild(heading);
-        book.appendChild(readButton);
-        book.appendChild(openButton);
+        book.appendChild(downloadLink);
 
         bookArea.appendChild(book);
 
     });
-
-}
-
-
-// OPEN PDF INSIDE WEBSITE
-
-async function openPDF(pdfURL, grade, subject, term) {
-
-    const viewer = document.getElementById("pdfViewer");
-    const pagesArea = document.getElementById("pdfPages");
-    const status = document.getElementById("pdfStatus");
-
-    closePDF();
-
-    viewer.style.display = "block";
-
-    document.getElementById("pdfTitle").textContent =
-        grade + " Standard - " + subject + " - " + term;
-
-    status.textContent = "Please wait... Loading PDF";
-
-    viewer.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-    try {
-
-        const loadingTask = pdfjsLib.getDocument(pdfURL);
-
-        const pdf = await loadingTask.promise;
-
-        currentPDF = pdf;
-
-        status.textContent =
-            "Total Pages: " + pdf.numPages;
-
-        for (let pageNumber = 1;
-             pageNumber <= pdf.numPages;
-             pageNumber++) {
-
-            if (currentPDF !== pdf) return;
-
-            const page = await pdf.getPage(pageNumber);
-
-            const containerWidth =
-                pagesArea.clientWidth || 800;
-
-            const originalViewport =
-                page.getViewport({ scale: 1 });
-
-            const scale =
-                Math.min(containerWidth / originalViewport.width, 1.8);
-
-            const viewport =
-                page.getViewport({ scale: scale });
-
-            const canvas = document.createElement("canvas");
-
-            canvas.className = "pdf-page";
-
-            const context = canvas.getContext("2d");
-
-            const pixelRatio = window.devicePixelRatio || 1;
-
-            canvas.width =
-                Math.floor(viewport.width * pixelRatio);
-
-            canvas.height =
-                Math.floor(viewport.height * pixelRatio);
-
-            canvas.style.width =
-                Math.floor(viewport.width) + "px";
-
-            canvas.style.height =
-                Math.floor(viewport.height) + "px";
-
-            pagesArea.appendChild(canvas);
-
-            await page.render({
-                canvasContext: context,
-                viewport: viewport,
-                transform: pixelRatio !== 1
-                    ? [pixelRatio, 0, 0, pixelRatio, 0, 0]
-                    : null
-            }).promise;
-
-            status.textContent =
-                "Loading page " + pageNumber +
-                " of " + pdf.numPages;
-
-        }
-
-        status.textContent =
-            "✓ All " + pdf.numPages + " pages loaded";
-
-    } catch (error) {
-
-        console.error(error);
-
-        status.textContent =
-            "PDF loading failed. Please check the PDF file and try again.";
-
-    }
-
-}
-
-
-// CLOSE PDF
-
-function closePDF() {
-
-    currentPDF = null;
-
-    document.getElementById("pdfViewer").style.display = "none";
-
-    document.getElementById("pdfPages").innerHTML = "";
-
-    document.getElementById("pdfStatus").textContent = "";
 
 }
 
