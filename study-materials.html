@@ -54,23 +54,51 @@ h1, h2 {
     box-shadow: 0 3px 12px #0001;
 }
 
-.download-btn {
+.button {
     display: inline-block;
-    padding: 12px 18px;
+    padding: 11px 16px;
     margin: 5px;
+    border: none;
     border-radius: 7px;
     background: #1d4ed8;
     color: white;
     text-decoration: none;
+    cursor: pointer;
     font-weight: bold;
 }
 
-.download-btn:hover {
+.button:hover {
     background: #1e40af;
+}
+
+.download {
+    background: #15803d;
+}
+
+.download:hover {
+    background: #166534;
 }
 
 #subjects, #bookList {
     margin-top: 25px;
+}
+
+#pdfViewer {
+    display: none;
+    margin-top: 25px;
+    padding: 12px;
+    background: white;
+    border-radius: 10px;
+}
+
+#pdfFrame {
+    width: 100%;
+    height: 750px;
+    border: 1px solid #cbd5e1;
+}
+
+.closeBtn {
+    background: #dc2626;
 }
 
 @media(max-width:600px) {
@@ -78,9 +106,13 @@ h1, h2 {
         padding: 10px;
     }
 
-    .download-btn {
+    .button {
         display: block;
         text-align: center;
+    }
+
+    #pdfFrame {
+        height: 600px;
     }
 }
 </style>
@@ -104,6 +136,18 @@ h1, h2 {
 
 <div id="bookList"></div>
 
+<div id="pdfViewer">
+
+    <h2 id="pdfTitle">Study Material</h2>
+
+    <button class="button closeBtn" onclick="closePDF()">
+        ✖ CLOSE PDF
+    </button>
+
+    <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+
+</div>
+
 </div>
 
 <script>
@@ -125,12 +169,12 @@ const classes = [
     "12th"
 ];
 
+const siteURL =
+"https://bhuvanaeswargayantika-cell.github.io/TNPSC-QUIZ-HUB/";
+
 const classArea = document.getElementById("classes");
 const subjectArea = document.getElementById("subjects");
 const bookArea = document.getElementById("bookList");
-
-const siteURL =
-"https://bhuvanaeswargayantika-cell.github.io/TNPSC-QUIZ-HUB/";
 
 
 // DISPLAY CLASSES
@@ -158,6 +202,8 @@ function showSubjects(grade) {
 
     bookArea.innerHTML = "";
 
+    closePDF();
+
     const grid = document.createElement("div");
 
     grid.className = "grid";
@@ -180,46 +226,32 @@ function showSubjects(grade) {
 }
 
 
-// DISPLAY DOWNLOAD LINKS
+// DISPLAY BOOKS
 
 function showBooks(grade, subject) {
 
     bookArea.innerHTML =
         "<h2>" + grade + " - " + subject + "</h2>";
 
-    const terms = [
-        "Term-1",
-        "Term-2",
-        "Term-3"
-    ];
+    closePDF();
+
+    const terms = ["Term-1", "Term-2", "Term-3"];
 
     terms.forEach(term => {
 
-        let fileName =
-            term + ".pdf";
+        let pdfURL =
+            siteURL + "materials/" + grade + "/" +
+            subject + "/" + term + ".pdf";
 
-        let path =
-            "materials/" + grade + "/" +
-            subject + "/" + fileName;
-
-        // Uploaded 6th Tamil Term-1 PDF
+        // 6th Tamil Term-1 uploaded PDF
 
         if (
             grade === "6th" &&
             subject === "Tamil" &&
             term === "Term-1"
         ) {
-
-            path =
-            siteURL + "6th%20TAMIL%20TERM%20I.pdf";
-
-        } else {
-
-            path =
-            siteURL +
-            "materials/" + grade + "/" +
-            subject + "/" + fileName;
-
+            pdfURL =
+                siteURL + "6th%20TAMIL%20TERM%20I.pdf";
         }
 
         const book = document.createElement("div");
@@ -227,24 +259,69 @@ function showBooks(grade, subject) {
         book.className = "books";
 
         const heading = document.createElement("h3");
-
         heading.textContent = term;
 
-        const downloadLink = document.createElement("a");
+        // READ PDF BUTTON
 
-        downloadLink.href = path;
-        downloadLink.setAttribute("download", "");
-        downloadLink.className = "download-btn";
+        const readButton = document.createElement("button");
 
-        downloadLink.textContent =
-            "⬇ DOWNLOAD " + term + " PDF";
+        readButton.className = "button";
+        readButton.textContent = "📖 READ PDF";
+
+        readButton.onclick = () => {
+            openPDF(pdfURL, grade, subject, term);
+        };
+
+        // DOWNLOAD PDF BUTTON
+
+        const downloadButton = document.createElement("a");
+
+        downloadButton.className = "button download";
+        downloadButton.textContent = "⬇ DOWNLOAD PDF";
+        downloadButton.href = pdfURL;
+        downloadButton.setAttribute("download", "");
 
         book.appendChild(heading);
-        book.appendChild(downloadLink);
+        book.appendChild(readButton);
+        book.appendChild(downloadButton);
 
         bookArea.appendChild(book);
 
     });
+
+}
+
+
+// OPEN PDF INSIDE STUDY MATERIALS
+
+function openPDF(pdfURL, grade, subject, term) {
+
+    const viewer = document.getElementById("pdfViewer");
+
+    const frame = document.getElementById("pdfFrame");
+
+    document.getElementById("pdfTitle").textContent =
+        grade + " Standard - " + subject + " - " + term;
+
+    frame.src = pdfURL;
+
+    viewer.style.display = "block";
+
+    viewer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+// CLOSE PDF
+
+function closePDF() {
+
+    document.getElementById("pdfFrame").src = "";
+
+    document.getElementById("pdfViewer").style.display = "none";
 
 }
 
