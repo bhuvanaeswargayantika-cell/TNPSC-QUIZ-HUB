@@ -119,8 +119,14 @@ function showBooks(grade, subject) {
     const terms = ["Term-1", "Term-2", "Term-3"];
 
     terms.forEach(term => {
-        const path = "materials/" + grade + "/" +
-                     subject + "/" + term + ".pdf";
+
+        let path = "materials/" + grade + "/" +
+                   subject + "/" + term + ".pdf";
+
+        // 6th Standard Tamil Term-1 uploaded PDF
+        if (grade === "6th" && subject === "Tamil" && term === "Term-1") {
+            path = "https://github.com/bhuvanaeswargayantika-cell/TNPSC-QUIZ-HUB/raw/refs/heads/main/6th%20TAMIL%20TERM%20I.pdf";
+        }
 
         const book = document.createElement("div");
         book.className = "books";
@@ -134,6 +140,6 @@ function showBooks(grade, subject) {
     });
 }
 </script>
+
 </body>
 </html>
-
