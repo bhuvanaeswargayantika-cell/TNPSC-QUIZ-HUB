@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Study Materials | TNPSC Quiz Hub</title>
 
 <style>
@@ -26,7 +27,7 @@ h1, h2 {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
     gap: 15px;
 }
 
@@ -50,21 +51,20 @@ h1, h2 {
     padding: 15px;
     margin: 12px 0;
     border-radius: 10px;
-    box-shadow: 0 3px 12px #0001;
 }
 
-a {
-    display: inline-block;
+button {
     padding: 10px 14px;
     margin: 5px;
+    border: none;
     border-radius: 7px;
     background: #1d4ed8;
     color: white;
-    text-decoration: none;
+    cursor: pointer;
     font-weight: bold;
 }
 
-a:hover {
+button:hover {
     background: #1e40af;
 }
 
@@ -72,14 +72,32 @@ a:hover {
     margin-top: 25px;
 }
 
-@media (max-width: 600px) {
+#pdfViewer {
+    display: none;
+    margin-top: 25px;
+    background: white;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+#pdfFrame {
+    width: 100%;
+    height: 750px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.closeBtn {
+    background: #dc2626;
+}
+
+@media(max-width:600px) {
     body {
-        padding: 12px;
+        padding: 10px;
     }
 
-    .books a {
-        display: block;
-        text-align: center;
+    #pdfFrame {
+        height: 600px;
     }
 }
 </style>
@@ -103,6 +121,16 @@ a:hover {
 
 <div id="bookList"></div>
 
+<div id="pdfViewer">
+    <h2 id="pdfTitle">Study Material</h2>
+
+    <button class="closeBtn" onclick="closePDF()">
+        ✖ CLOSE PDF
+    </button>
+
+    <iframe id="pdfFrame" title="Study Material PDF"></iframe>
+</div>
+
 </div>
 
 <script>
@@ -115,20 +143,12 @@ const subjects = [
 ];
 
 const classes = [
-    "6th",
-    "7th",
-    "8th",
-    "9th",
-    "10th",
-    "11th",
-    "12th"
+    "6th","7th","8th","9th","10th","11th","12th"
 ];
 
 const classArea = document.getElementById("classes");
 const subjectArea = document.getElementById("subjects");
 const bookArea = document.getElementById("bookList");
-
-// Display Classes
 
 classes.forEach(grade => {
 
@@ -143,9 +163,6 @@ classes.forEach(grade => {
 
 });
 
-
-// Display Subjects
-
 function showSubjects(grade) {
 
     subjectArea.innerHTML =
@@ -153,8 +170,9 @@ function showSubjects(grade) {
 
     bookArea.innerHTML = "";
 
-    const grid = document.createElement("div");
+    closePDF();
 
+    const grid = document.createElement("div");
     grid.className = "grid";
 
     subjects.forEach(subject => {
@@ -171,72 +189,78 @@ function showSubjects(grade) {
     });
 
     subjectArea.appendChild(grid);
-
 }
-
-
-// Display PDF Books
 
 function showBooks(grade, subject) {
 
     bookArea.innerHTML =
         "<h2>" + grade + " - " + subject + "</h2>";
 
-    const terms = [
-        "Term-1",
-        "Term-2",
-        "Term-3"
-    ];
+    closePDF();
+
+    const terms = ["Term-1", "Term-2", "Term-3"];
 
     terms.forEach(term => {
 
         let path = "materials/" + grade + "/" +
                    subject + "/" + term + ".pdf";
 
-        // 6th Standard Tamil Term-1 PDF
-
         if (
             grade === "6th" &&
             subject === "Tamil" &&
             term === "Term-1"
         ) {
-
             path = "https://github.com/bhuvanaeswargayantika-cell/TNPSC-QUIZ-HUB/raw/refs/heads/main/6th%20TAMIL%20TERM%20I.pdf";
-
         }
 
         const book = document.createElement("div");
-
         book.className = "books";
 
         const heading = document.createElement("h3");
         heading.textContent = term;
 
-        // READ PDF - Open in new browser tab
+        const readButton = document.createElement("button");
+        readButton.textContent = "📖 READ PDF";
+        readButton.onclick = () => openPDF(path, grade, subject, term);
 
-        const readLink = document.createElement("a");
-
-        readLink.href = path;
-        readLink.target = "_blank";
-        readLink.rel = "noopener noreferrer";
-        readLink.textContent = "📖 READ PDF";
-
-        // DOWNLOAD PDF - Request download
-
-        const downloadLink = document.createElement("a");
-
-        downloadLink.href = path;
-        downloadLink.setAttribute("download", "");
-        downloadLink.textContent = "⬇ DOWNLOAD PDF";
+        const downloadButton = document.createElement("button");
+        downloadButton.textContent = "📘 OPEN MATERIAL";
+        downloadButton.onclick = () => openPDF(path, grade, subject, term);
 
         book.appendChild(heading);
-        book.appendChild(readLink);
-        book.appendChild(downloadLink);
+        book.appendChild(readButton);
+        book.appendChild(downloadButton);
 
         bookArea.appendChild(book);
 
     });
+}
 
+function openPDF(path, grade, subject, term) {
+
+    const viewer = document.getElementById("pdfViewer");
+    const frame = document.getElementById("pdfFrame");
+
+    document.getElementById("pdfTitle").textContent =
+        grade + " Standard - " + subject + " - " + term;
+
+    frame.src = path;
+
+    viewer.style.display = "block";
+
+    viewer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closePDF() {
+
+    const viewer = document.getElementById("pdfViewer");
+    const frame = document.getElementById("pdfFrame");
+
+    frame.src = "";
+    viewer.style.display = "none";
 }
 
 </script>
